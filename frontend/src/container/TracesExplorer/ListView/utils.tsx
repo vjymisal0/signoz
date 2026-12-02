@@ -2,6 +2,7 @@ import { AppLink } from 'lib/router/AppLink';
 import { buildRoutePath } from 'lib/router/buildRoutePath';
 import type { TableColumnsType as ColumnsType } from 'antd';
 import { Badge } from '@signozhq/ui/badge';
+import { getHttpFieldBadgeColor } from 'components/HttpStatusBadge/colors';
 import { Typography } from '@signozhq/ui/typography';
 import { TelemetryFieldKey } from 'api/v5/v5';
 import type { TracesTableRow } from 'container/TracesExplorer/TracesTable/getFieldColumn';
@@ -150,7 +151,7 @@ export const getListColumns = (
 								<Badge
 									textTransform="none"
 									testId={name}
-									color="highlight-danger"
+									color={getHttpFieldBadgeColor(name, String(value))}
 									variant="outlined"
 								>
 									{value}

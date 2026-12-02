@@ -2,6 +2,7 @@ import { AppLink } from 'lib/router/AppLink';
 import { buildRoutePath } from 'lib/router/buildRoutePath';
 import { Minus } from '@signozhq/icons';
 import { Badge } from '@signozhq/ui/badge';
+import { getHttpFieldBadgeColor } from 'components/HttpStatusBadge/colors';
 import TanStackTable from 'components/TanStackTableView';
 import { DATE_TIME_FORMATS } from 'constants/dateTimeFormats';
 import { PANEL_TYPES } from 'constants/queryBuilder';
@@ -80,7 +81,7 @@ function FieldCell({ name, value, panelType }: FieldCellProps): JSX.Element {
 			<Badge
 				textTransform="none"
 				testId={name}
-				color="highlight-danger"
+				color={getHttpFieldBadgeColor(name, text)}
 				variant="outlined"
 			>
 				{text}
